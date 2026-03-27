@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base 
+{
+    body 
+    {
+        @apply bg-[#0B0F1A] text-slate-300 antialiased;
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    ::selection 
+    {
+        @apply bg-cyan-500/20 text-white;
+    }
+}
+
+@layer components 
+{
+
+    .card {
+        @apply bg-[#111827]/40 backdrop-blur-xl border border-white/[0.06] rounded-2xl p-6 transition-all duration-300;
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    .card:hover 
+    {
+        @apply border-cyan-500/30 bg-[#111827]/60;
+        box-shadow: 
+            0 15px 40px -20px rgba(0, 0, 0, 0.8),
+            0 0 20px rgba(34, 211, 238, 0.06);
+        transform: translateY(-2px);
+    }
+
+    .vip-card 
+    {
+        @apply border-amber-500/30 relative overflow-hidden;
+        background: linear-gradient(145deg, rgba(17, 24, 39, 0.7), rgba(11, 15, 26, 0.9));
+    }
+
+    .vip-card::before 
+    {
+        content: '';
+        @apply absolute inset-0 opacity-[0.03] pointer-events-none;
+        background: radial-gradient(circle at top right, #f59e0b, transparent 70%);
+    }
+
+    .vip-card:hover 
+    {
+        @apply border-amber-500/40;
+        box-shadow: 0 0 30px rgba(245, 158, 11, 0.12);
+    }
+
+    .btn-primary 
+    {
+        @apply bg-cyan-500/90 text-white font-semibold px-6 py-2.5 rounded-xl transition-all duration-200 active:scale-95;
+        box-shadow: 0 8px 20px -10px rgba(34, 211, 238, 0.4);
+    }
+
+    .btn-primary:hover 
+    {
+        @apply bg-cyan-400/90;
+        box-shadow: 0 10px 25px -10px rgba(34, 211, 238, 0.5);
+        transform: translateY(-1px);
+    }
+
+    .btn-secondary 
+    {
+        @apply bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 text-slate-300 font-medium px-6 py-2.5 rounded-xl transition-all;
+    }
+
+    .btn-danger 
+    {
+        @apply bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 font-medium px-6 py-2.5 rounded-xl transition-all;
+    }
+
+    .btn-bump 
+    {
+        @apply bg-amber-500/90 text-white font-semibold px-4 py-2 rounded-xl transition-all;
+        box-shadow: 0 8px 20px -10px rgba(245, 158, 11, 0.5);
+    }
+
+    .btn-bump:hover 
+    {
+        @apply bg-amber-400;
+        box-shadow: 0 10px 25px -10px rgba(245, 158, 11, 0.6);
+    }
+
+    .input,
+    .input-field 
+    {
+        @apply bg-white/[0.02] border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-slate-300 placeholder-slate-500 w-full transition-all;
+    }
+
+    .input:focus,
+    .input-field:focus 
+    {
+        @apply border-cyan-500/40 outline-none;
+        box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.06);
+    }
+
+    select.input,
+    select.input-field 
+    {
+        @apply bg-[#0f172a]/60 text-slate-300 appearance-none;
+    }
+
+    textarea.input,
+    textarea.input-field 
+    {
+        @apply resize-none min-h-[120px];
+    }
+
+    .tag 
+    {
+        @apply text-[11px] uppercase tracking-wider font-semibold px-3 py-1 rounded-lg border border-white/10 text-slate-400 bg-white/[0.02];
+    }
+
+    .badge-vip 
+    {
+        @apply bg-amber-500/10 text-amber-400 border border-amber-500/30 text-[10px] font-black uppercase px-2 py-0.5 rounded-md;
+    }
+
+    .badge-category 
+    {
+        @apply bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md;
+    }
+
+    .divider 
+    {
+        @apply h-[1px] w-full bg-gradient-to-r from-transparent via-white/5 to-transparent my-6;
+    }
+
+    .ocean-text-gradient 
+    {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-cyan-500;
+    }
+}
+
+::-webkit-scrollbar 
+{
+    width: 6px;
+}
+::-webkit-scrollbar-track 
+{
+    background: #0B0F1A;
+}
+::-webkit-scrollbar-thumb 
+{
+    background: rgba(255,255,255,0.1);
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover 
+{
+    background: rgba(255,255,255,0.2);
+}
